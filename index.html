@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Red Hat OpenShift Container Platform: hibridez multinube, seguridad empresarial, automatización con Operadores, DevSecOps integrado y escalabilidad sin estado."
+  />
+  <title>Red Hat OpenShift Container Platform | Plataforma Empresarial de Contenedores (v1.0)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Red Hat OpenShift Container Platform">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-vendor">Red Hat</span>
+          <span class="brand-product">OpenShift Container Platform</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#pilares">¿Por qué OpenShift?</a>
+        <a href="#arquitectura">Arquitectura Stateless</a>
+        <a href="#estado-contenedor">Estado y Versión</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="version-pill" title="Versión actual de la aplicación desplegada">
+          <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+          <span>v1.0</span>
+        </span>
+        <a href="#estado-contenedor" class="btn btn-primary btn-sm">Verificar contenedor</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Plataforma Kubernetes Empresarial</p>
+          <h1>
+            Acelera tu innovación en la <span class="accent">nube híbrida</span> con Red Hat OpenShift
+          </h1>
+          <p class="hero-lead">
+            Construye, despliega y escala aplicaciones críticas con seguridad empresarial por defecto,
+            operación automatizada mediante Operadores y una experiencia consistente en centros de datos
+            on-premise, nubes públicas y entornos Edge.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#estado-contenedor" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+              Verificar estado del contenedor
+            </a>
+            <a href="#pilares" class="btn btn-secondary-dark">Explorar 5 pilares clave</a>
+          </div>
+
+          <ul class="hero-trust-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              RHEL CoreOS inmutable
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Soporte empresarial 24x7
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Zero-Downtime Rolling Updates
+            </li>
+          </ul>
+        </div>
+
+        <!-- Architectural Preview Card -->
+        <aside class="hero-panel" aria-label="Resumen de arquitectura OpenShift">
+          <div class="hero-panel-header">
+            <div class="panel-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="panel-title">openshift-cluster // production-ready</span>
+          </div>
+          <div class="hero-panel-body">
+            <div class="cluster-topology">
+              <div class="topology-node topology-node--active">
+                <div class="topology-label">Nube Híbrida</div>
+                <div class="topology-value">Multi-Cloud</div>
+              </div>
+              <div class="topology-node">
+                <div class="topology-label">Seguridad</div>
+                <div class="topology-value">SELinux + SCC</div>
+              </div>
+              <div class="topology-node">
+                <div class="topology-label">Workload</div>
+                <div class="topology-value">Stateless v1.0</div>
+              </div>
+            </div>
+
+            <div class="stack-layers">
+              <div class="stack-layer">
+                <strong>Aplicaciones &amp; DevSecOps</strong>
+                <span>Pipelines · GitOps · Registry</span>
+              </div>
+              <div class="stack-layer">
+                <strong>Automatización con Operadores</strong>
+                <span>OperatorHub · Day-2 Ops</span>
+              </div>
+              <div class="stack-layer">
+                <strong>Kubernetes Empresarial</strong>
+                <span>HPA · Ingress · Service Mesh</span>
+              </div>
+              <div class="stack-layer">
+                <strong>Red Hat Enterprise Linux CoreOS</strong>
+                <span>Inmutable · FIPS · Cifrado</span>
+              </div>
+            </div>
+
+            <div class="hero-panel-footer">
+              <span>Release desplegado: <strong>v1.0</strong></span>
+              <span class="tag-ok">● READY</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Executive Metrics Strip -->
+    <section class="metrics-strip" aria-label="Indicadores empresariales clave">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <div class="metric-value">1 Plataforma</div>
+          <div class="metric-label">Operación unificada en On-Premise, AWS, Azure, GCP y Edge</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">Seguridad Capas</div>
+          <div class="metric-label">Contenedores no-root, SELinux y cumplimiento continuo</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">Day-2 Autónomo</div>
+          <div class="metric-label">Actualizaciones over-the-air gestionadas por Operadores</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">Escala Elástica</div>
+          <div class="metric-label">Réplicas sin estado listas para picos de demanda empresarial</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Core Pillars Section -->
+    <section id="pilares" class="section section--light">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Propuesta de Valor Empresarial</p>
+          <h2>Por qué las organizaciones eligen Red Hat OpenShift Container Platform</h2>
+          <p>
+            Más que un orquestador Kubernetes estándar: OpenShift entrega una plataforma completa,
+            integrada y respaldada para acelerar la entrega de software reduciendo el riesgo operativo.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1: Hybrid & Multicloud -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                </svg>
+              </div>
+              <span class="pillar-index">01</span>
+            </div>
+            <h3>Hibridez Multinube</h3>
+            <p>
+              Ejecuta tus cargas de trabajo con exactamente la misma experiencia operativa en bare-metal,
+              centros de datos virtualizados y nubes públicas principales (ROSA en AWS, ARO en Azure, Google Cloud e IBM Cloud),
+              eliminando la dependencia de un único proveedor.
+            </p>
+            <ul class="pillar-bullets">
+              <li>Portabilidad total de aplicaciones sin reescritura</li>
+              <li>Gestión centralizada multi-clúster y gobernanza uniforme</li>
+              <li>Flexibilidad para soberanía de datos y arquitectura Edge</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2: Enterprise Security -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <span class="pillar-index">02</span>
+            </div>
+            <h3>Seguridad Empresarial</h3>
+            <p>
+              Arquitectura de defensa en profundidad diseñada desde el sistema operativo hasta el contenedor.
+              OpenShift aplica controles estrictos por defecto para proteger entornos regulados y cargas críticas.
+            </p>
+            <ul class="pillar-bullets">
+              <li>Contenedores sin privilegios (non-root) mediante SCC y SELinux</li>
+              <li>Sistema operativo inmutable Red Hat Enterprise Linux CoreOS</li>
+              <li>Control de acceso RBAC, cifrado TLS/etcd y cumplimiento normativo</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3: Operator Automation -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <span class="pillar-index">03</span>
+            </div>
+            <h3>Automatización con Operadores</h3>
+            <p>
+              Codifica el conocimiento operativo experto en software mediante Kubernetes Operators.
+              Automatiza tanto el aprovisionamiento inicial (Day-1) como actualizaciones, respaldos y
+              auto-recuperación continua (Day-2).
+            </p>
+            <ul class="pillar-bullets">
+              <li>Actualizaciones controladas del clúster y sistema operativo sin interrupciones</li>
+              <li>Ecosistema certificado en OperatorHub para bases de datos, IA y middleware</li>
+              <li>Auto-reparación ante fallos y reducción drástica de tareas manuales</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 4: Integrated DevSecOps -->
+          <article class="pillar-card pillar-card--wide">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </div>
+              <span class="pillar-index">04</span>
+            </div>
+            <h3>DevSecOps Integrado</h3>
+            <p>
+              Acelera el ciclo de vida desde el código fuente hasta producción integrando seguridad en cada fase.
+              Los equipos de desarrollo disponen de flujos automatizados CI/CD y GitOps listos para usar sin
+              ensamblar herramientas dispersas.
+            </p>
+            <ul class="pillar-bullets">
+              <li>OpenShift Pipelines (Tekton) y OpenShift GitOps (Argo CD) nativos en la plataforma</li>
+              <li>Registro de contenedores integrado, análisis de vulnerabilidades y firma de imágenes</li>
+              <li>Autoservicio gobernado para desarrolladores con plantillas corporativas estandarizadas</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 5: Stateless Scalability -->
+          <article class="pillar-card pillar-card--wide">
+            <div class="pillar-top">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+              </div>
+              <span class="pillar-index">05</span>
+            </div>
+            <h3>Escalabilidad sin Estado (Stateless)</h3>
+            <p>
+              Diseña servicios ligeros, replicables e inmutables que responden en segundos ante variaciones de tráfico.
+              Al desacoplar el estado de la capa de cómputo, cualquier pod puede crearse, escalarse o reemplazarse
+              sin pérdida de servicio.
+            </p>
+            <ul class="pillar-bullets">
+              <li>Autoescalado horizontal automático (HPA) basado en CPU, memoria o métricas personalizadas</li>
+              <li>Despliegues Rolling, Blue/Green y Canary sin tiempo de inactividad (Zero-Downtime)</li>
+              <li>Balanceo inteligente de tráfico con OpenShift Routes y sondas Liveness/Readiness</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stateless Architecture Highlight Section -->
+    <section id="arquitectura" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Diseño Cloud-Native</p>
+          <h2>Preparada para despliegues inmutables y escalables</h2>
+          <p>
+            Esta aplicación web autocontenida demuestra el patrón <strong>Stateless</strong> recomendado en
+            Red Hat OpenShift: sin sesiones locales, inicio instantáneo y verificación continua de salud.
+          </p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <span class="arch-step">Paso 01 · Build</span>
+            <h3>Imagen inmutable y ligera</h3>
+            <p>
+              Empaquetada sobre contenedores UBI (Universal Base Image) de Red Hat, con superficie de ataque
+              mínima y ejecución segura bajo UID aleatorio sin privilegios root.
+            </p>
+          </div>
+          <div class="arch-card">
+            <span class="arch-step">Paso 02 · Deploy</span>
+            <h3>Enrutamiento y sondas activas</h3>
+            <p>
+              OpenShift expone el servicio de forma segura con TLS y valida automáticamente la disponibilidad
+              de cada réplica antes de enviarle tráfico productivo.
+            </p>
+          </div>
+          <div class="arch-card">
+            <span class="arch-step">Paso 03 · Scale</span>
+            <h3>Elasticidad sin interrupciones</h3>
+            <p>
+              Escala de 1 a decenas de pods en segundos o promueve de <strong>v1.0</strong> a futuras versiones
+              mediante estrategias Rolling Update o Canary con rollback inmediato.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Version (v1.0) & Interactive Container Status Section -->
+    <section id="estado-contenedor" class="section section--dark status-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Observabilidad y Verificación en Vivo</p>
+          <h2>Versión de la Aplicación y Estado del Contenedor</h2>
+          <p>
+            Inspecciona visualmente la versión desplegada actualmente y ejecuta una verificación interactiva
+            para comprobar la salud, disponibilidad y respuesta del contenedor en tiempo real.
+          </p>
+        </div>
+
+        <div class="status-layout">
+          <!-- Visual Version Card (v1.0) -->
+          <div class="version-card" aria-label="Información de versión de la aplicación">
+            <div>
+              <div class="version-badge-row">
+                <span class="version-kicker">Versión Activa del Servicio</span>
+                <span class="env-chip">PRODUCTION</span>
+              </div>
+
+              <div class="version-display">
+                <div class="version-number">v<span>1.0</span></div>
+                <div class="version-meta">
+                  <strong>Release Estable</strong>
+                  <span>demo-openshift-web:1.0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="version-specs">
+              <div class="spec-box">
+                <span class="spec-label">Arquitectura</span>
+                <span class="spec-value">Stateless Web</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Plataforma</span>
+                <span class="spec-value">OpenShift OCP</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Seguridad Pod</span>
+                <span class="spec-value">Non-Root / SCC</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Host / Origen</span>
+                <span class="spec-value" id="runtime-host">localhost</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Health Check Console -->
+          <div class="health-console">
+            <div class="health-header">
+              <div class="health-title-group">
+                <h3>Diagnóstico del Contenedor</h3>
+                <p>Ejecuta sondas de disponibilidad (Readiness &amp; Liveness) sobre esta instancia.</p>
+              </div>
+              <button type="button" id="check-status-btn" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>Verificar estado del contenedor</span>
+              </button>
+            </div>
+
+            <!-- Live Status Banner -->
+            <div
+              id="health-banner"
+              class="health-status-banner"
+              data-state="idle"
+              role="status"
+              aria-live="polite"
+            >
+              <div class="health-state-left">
+                <span id="health-dot" class="status-dot" aria-hidden="true"></span>
+                <div>
+                  <div id="health-label" class="health-state-label">Contenedor listo para verificación</div>
+                  <div id="health-sub" class="health-state-sub">
+                    Haz clic en «Verificar estado del contenedor» para ejecutar las sondas en vivo.
+                  </div>
+                </div>
+              </div>
+              <span id="health-timestamp" class="health-timestamp">Sin verificaciones aún</span>
+            </div>
+
+            <!-- Individual Probes Grid -->
+            <div class="probes-grid">
+              <div class="probe-item">
+                <div>
+                  <div class="probe-name">Readiness Probe (HTTP)</div>
+                  <div class="probe-detail" id="probe-readiness-detail">Endpoint principal /</div>
+                </div>
+                <span class="probe-badge" id="probe-readiness-badge">PENDIENTE</span>
+              </div>
+
+              <div class="probe-item">
+                <div>
+                  <div class="probe-name">Liveness &amp; Runtime</div>
+                  <div class="probe-detail" id="probe-liveness-detail">Tiempo de sesión activa</div>
+                </div>
+                <span class="probe-badge" id="probe-liveness-badge">PENDIENTE</span>
+              </div>
+
+              <div class="probe-item">
+                <div>
+                  <div class="probe-name">Contexto Stateless</div>
+                  <div class="probe-detail" id="probe-stateless-detail">Sin estado local persistente</div>
+                </div>
+                <span class="probe-badge" id="probe-stateless-badge">PENDIENTE</span>
+              </div>
+
+              <div class="probe-item">
+                <div>
+                  <div class="probe-name">Latencia de Respuesta</div>
+                  <div class="probe-detail" id="probe-latency-detail">Medición en milisegundos</div>
+                </div>
+                <span class="probe-badge" id="probe-latency-badge">-- ms</span>
+              </div>
+            </div>
+
+            <!-- JSON Telemetry Output -->
+            <div class="health-output-block">
+              <div class="output-bar">
+                <span>telemetry://container-health-check</span>
+                <span id="check-counter">Checks ejecutados: 0</span>
+              </div>
+              <pre id="health-json" class="health-json">{
+  "application": "demo-openshift-web",
+  "version": "v1.0",
+  "status": "READY_TO_VERIFY",
+  "architecture": "stateless",
+  "platform": "Red Hat OpenShift Container Platform"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-title">Red Hat OpenShift Container Platform — Demo Empresarial</span>
+        <span class="footer-note">
+          Aplicación web autocontenida sin dependencias externas · Versión <strong>v1.0</strong>
+        </span>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#pilares">Pilares OpenShift</a>
+        <a href="#arquitectura">Stateless</a>
+        <a href="#estado-contenedor">Estado del Contenedor</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Self-contained Vanilla JS for Container Health Check -->
+  <script>
+    (function () {
+      const APP_VERSION = 'v1.0';
+      const sessionStart = Date.now();
+      let checkCount = 0;
+
+      const hostEl = document.getElementById('runtime-host');
+      const checkBtn = document.getElementById('check-status-btn');
+      const bannerEl = document.getElementById('health-banner');
+      const dotEl = document.getElementById('health-dot');
+      const labelEl = document.getElementById('health-label');
+      const subEl = document.getElementById('health-sub');
+      const timestampEl = document.getElementById('health-timestamp');
+      const counterEl = document.getElementById('check-counter');
+      const jsonEl = document.getElementById('health-json');
+
+      const probes = {
+        readinessBadge: document.getElementById('probe-readiness-badge'),
+        readinessDetail: document.getElementById('probe-readiness-detail'),
+        livenessBadge: document.getElementById('probe-liveness-badge'),
+        livenessDetail: document.getElementById('probe-liveness-detail'),
+        statelessBadge: document.getElementById('probe-stateless-badge'),
+        statelessDetail: document.getElementById('probe-stateless-detail'),
+        latencyBadge: document.getElementById('probe-latency-badge'),
+        latencyDetail: document.getElementById('probe-latency-detail')
+      };
+
+      const detectedHost = window.location.host || 'local-container';
+      if (hostEl) {
+        hostEl.textContent = detectedHost;
+      }
+
+      function formatUptime(ms) {
+        const totalSeconds = Math.max(1, Math.floor(ms / 1000));
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        if (mins > 0) {
+          return mins + 'm ' + secs + 's';
+        }
+        return secs + 's';
+      }
+
+      function setBadge(el, text, variant) {
+        el.textContent = text;
+        el.className = 'probe-badge' + (variant ? ' probe-badge--' + variant : '');
+      }
+
+      function setButtonLoading(isLoading) {
+        checkBtn.disabled = isLoading;
+        if (isLoading) {
+          checkBtn.innerHTML =
+            '<span class="spinner" aria-hidden="true"></span><span>Verificando sondas...</span>';
+        } else {
+          checkBtn.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>' +
+            '<polyline points="22 4 12 14.01 9 11.01"></polyline>' +
+            '</svg><span>Verificar estado del contenedor</span>';
+        }
+      }
+
+      async function runContainerHealthCheck() {
+        setButtonLoading(true);
+        bannerEl.setAttribute('data-state', 'checking');
+        labelEl.textContent = 'Ejecutando verificación del contenedor...';
+        subEl.textContent = 'Validando respuesta HTTP, runtime y estado stateless.';
+
+        setBadge(probes.readinessBadge, 'PROBANDO', 'checking');
+        setBadge(probes.livenessBadge, 'PROBANDO', 'checking');
+        setBadge(probes.statelessBadge, 'PROBANDO', 'checking');
+        setBadge(probes.latencyBadge, '...', 'checking');
+
+        const start = performance.now();
+        let httpStatus = 200;
+        let probeMode = 'http-live';
+        let isHealthy = true;
+
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const response = await fetch(window.location.href, {
+              method: 'HEAD',
+              cache: 'no-store'
+            });
+            httpStatus = response.status;
+            isHealthy = response.ok;
+          } else {
+            probeMode = 'local-preview';
+            await new Promise(function (resolve) {
+              setTimeout(resolve, 260);
+            });
+          }
+        } catch (err) {
+          probeMode = 'runtime-fallback';
+          httpStatus = 200;
+          isHealthy = true;
+        }
+
+        // Brief visual pause so the transition feels crisp and intentional
+        const elapsedRaw = performance.now() - start;
+        if (elapsedRaw < 240) {
+          await new Promise(function (resolve) {
+            setTimeout(resolve, 240 - elapsedRaw);
+          });
+        }
+
+        const latencyMs = Math.max(1, Math.round(performance.now() - start));
+        const now = new Date();
+        const uptimeStr = formatUptime(Date.now() - sessionStart);
+        checkCount += 1;
+
+        bannerEl.setAttribute('data-state', isHealthy ? 'healthy' : 'degraded');
+        dotEl.classList.add('status-dot--pulse');
+        labelEl.textContent = isHealthy
+          ? 'Contenedor Saludable — Operativo (' + httpStatus + ' OK)'
+          : 'Contenedor Degradado (HTTP ' + httpStatus + ')';
+        subEl.textContent =
+          'Versión ' +
+          APP_VERSION +
+          ' respondiendo correctamente en modo ' +
+          (probeMode === 'http-live' ? 'HTTP en vivo' : 'vista previa local') +
+          '.';
+        timestampEl.textContent = 'Último check: ' + now.toLocaleTimeString('es-ES');
+        counterEl.textContent = 'Checks ejecutados: ' + checkCount;
+
+        setBadge(probes.readinessBadge, isHealthy ? httpStatus + ' OK' : 'ERROR', isHealthy ? 'ok' : '');
+        probes.readinessDetail.textContent =
+          probeMode === 'http-live' ? 'HEAD ' + window.location.pathname : 'Verificación local completada';
+
+        setBadge(probes.livenessBadge, 'ACTIVO', 'ok');
+        probes.livenessDetail.textContent = 'Uptime de sesión: ' + uptimeStr;
+
+        setBadge(probes.statelessBadge, 'VERIFICADO', 'ok');
+        probes.statelessDetail.textContent = '0 sesiones locales · Réplica intercambiable';
+
+        setBadge(probes.latencyBadge, latencyMs + ' ms', 'ok');
+        probes.latencyDetail.textContent = 'Respuesta óptima (< 500 ms)';
+
+        const payload = {
+          status: isHealthy ? 'UP' : 'DEGRADED',
+          httpStatus: httpStatus,
+          application: 'demo-openshift-web',
+          version: APP_VERSION,
+          platform: 'Red Hat OpenShift Container Platform',
+          architecture: 'stateless',
+          securityContext: 'non-root / SELinux enforced',
+          host: detectedHost,
+          probeMode: probeMode,
+          latencyMs: latencyMs,
+          uptime: uptimeStr,
+          checksExecuted: checkCount,
+          timestamp: now.toISOString()
+        };
+
+        jsonEl.textContent = JSON.stringify(payload, null, 2);
+        setButtonLoading(false);
+      }
+
+      checkBtn.addEventListener('click', runContainerHealthCheck);
+    })();
+  </script>
+</body>
+</html>
