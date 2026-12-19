@@ -1,0 +1,31 @@
+{
+  "name": "demo-openshift-web",
+  "version": "2.0.0",
+  "description": "Aplicación empresarial OpenShift Stateless Demo (v2.0.0) con backend modular en Node.js/Express bajo principios SOLID y frontend interactivo.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SebastianOlguin30/openshift-stateless-demo.git"
+  },
+  "keywords": [
+    "openshift",
+    "redhat",
+    "stateless",
+    "solid",
+    "express",
+    "cloud-native"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/SebastianOlguin30/openshift-stateless-demo/issues"
+  },
+  "homepage": "https://github.com/SebastianOlguin30/openshift-stateless-demo#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
