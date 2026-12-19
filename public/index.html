@@ -7,7 +7,7 @@
     name="description"
     content="Red Hat OpenShift Container Platform: hibridez multinube, seguridad empresarial, automatización con Operadores, DevSecOps integrado y escalabilidad sin estado."
   />
-  <title>Red Hat OpenShift Container Platform | Plataforma Empresarial de Contenedores (v1.0)</title>
+  <title>Red Hat OpenShift Container Platform | Plataforma Empresarial de Contenedores (v2.0.0)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -32,12 +32,13 @@
         <a href="#pilares">¿Por qué OpenShift?</a>
         <a href="#arquitectura">Arquitectura Stateless</a>
         <a href="#estado-contenedor">Estado y Versión</a>
+        <a href="#evaluador-madurez">Evaluador Cloud-Native</a>
       </nav>
 
       <div class="header-actions">
         <span class="version-pill" title="Versión actual de la aplicación desplegada">
           <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
-          <span>v1.0</span>
+          <span id="header-version">v2.0.0</span>
         </span>
         <a href="#estado-contenedor" class="btn btn-primary btn-sm">Verificar contenedor</a>
       </div>
@@ -113,7 +114,7 @@
               </div>
               <div class="topology-node">
                 <div class="topology-label">Workload</div>
-                <div class="topology-value">Stateless v1.0</div>
+                <div class="topology-value">Stateless v2.0.0</div>
               </div>
             </div>
 
@@ -137,7 +138,7 @@
             </div>
 
             <div class="hero-panel-footer">
-              <span>Release desplegado: <strong>v1.0</strong></span>
+              <span>Release desplegado: <strong>v2.0.0</strong></span>
               <span class="tag-ok">● READY</span>
             </div>
           </div>
@@ -337,7 +338,7 @@
             <span class="arch-step">Paso 03 · Scale</span>
             <h3>Elasticidad sin interrupciones</h3>
             <p>
-              Escala de 1 a decenas de pods en segundos o promueve de <strong>v1.0</strong> a futuras versiones
+              Escala de 1 a decenas de pods en segundos o promueve de <strong>v2.0.0</strong> a futuras versiones
               mediante estrategias Rolling Update o Canary con rollback inmediato.
             </p>
           </div>
@@ -345,52 +346,52 @@
       </div>
     </section>
 
-    <!-- Visual Version (v1.0) & Interactive Container Status Section -->
+    <!-- Visual Version (v2.0.0) & Interactive Container Status Section -->
     <section id="estado-contenedor" class="section section--dark status-section">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Observabilidad y Verificación en Vivo</p>
           <h2>Versión de la Aplicación y Estado del Contenedor</h2>
           <p>
-            Inspecciona visualmente la versión desplegada actualmente y ejecuta una verificación interactiva
-            para comprobar la salud, disponibilidad y respuesta del contenedor en tiempo real.
+            Consulta en tiempo real el Pod de OpenShift que atiende esta solicitud a través de
+            <code>GET /api/v1/runtime-info</code> para verificar versión, memoria, uptime y balanceo entre réplicas.
           </p>
         </div>
 
         <div class="status-layout">
-          <!-- Visual Version Card (v1.0) -->
+          <!-- Visual Version Card (v2.0.0) -->
           <div class="version-card" aria-label="Información de versión de la aplicación">
             <div>
               <div class="version-badge-row">
                 <span class="version-kicker">Versión Activa del Servicio</span>
-                <span class="env-chip">PRODUCTION</span>
+                <span class="env-chip" id="runtime-env">OPENSHIFT</span>
               </div>
 
               <div class="version-display">
-                <div class="version-number">v<span>1.0</span></div>
+                <div class="version-number" id="version-display-number">v<span>2.0.0</span></div>
                 <div class="version-meta">
                   <strong>Release Estable</strong>
-                  <span>demo-openshift-web:1.0</span>
+                  <span id="version-image-tag">openshift-stateless-demo:2.0.0</span>
                 </div>
               </div>
             </div>
 
             <div class="version-specs">
               <div class="spec-box">
+                <span class="spec-label">Pod / Hostname</span>
+                <span class="spec-value" id="runtime-host">Presiona verificar</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Memoria RSS</span>
+                <span class="spec-value" id="runtime-memory">-- MB</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Uptime Proceso</span>
+                <span class="spec-value" id="runtime-uptime">-- s</span>
+              </div>
+              <div class="spec-box">
                 <span class="spec-label">Arquitectura</span>
-                <span class="spec-value">Stateless Web</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Plataforma</span>
-                <span class="spec-value">OpenShift OCP</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Seguridad Pod</span>
-                <span class="spec-value">Non-Root / SCC</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Host / Origen</span>
-                <span class="spec-value" id="runtime-host">localhost</span>
+                <span class="spec-value" id="runtime-arch">Stateless</span>
               </div>
             </div>
           </div>
@@ -400,7 +401,7 @@
             <div class="health-header">
               <div class="health-title-group">
                 <h3>Diagnóstico del Contenedor</h3>
-                <p>Ejecuta sondas de disponibilidad (Readiness &amp; Liveness) sobre esta instancia.</p>
+                <p>Invoca <code>/api/v1/runtime-info</code> para inspeccionar el Pod real y comprobar balanceo de carga.</p>
               </div>
               <button type="button" id="check-status-btn" class="btn btn-primary">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -424,7 +425,7 @@
                 <div>
                   <div id="health-label" class="health-state-label">Contenedor listo para verificación</div>
                   <div id="health-sub" class="health-state-sub">
-                    Haz clic en «Verificar estado del contenedor» para ejecutar las sondas en vivo.
+                    Haz clic en «Verificar estado del contenedor» para consultar el Pod activo en el backend.
                   </div>
                 </div>
               </div>
@@ -435,51 +436,164 @@
             <div class="probes-grid">
               <div class="probe-item">
                 <div>
-                  <div class="probe-name">Readiness Probe (HTTP)</div>
-                  <div class="probe-detail" id="probe-readiness-detail">Endpoint principal /</div>
+                  <div class="probe-name">Pod Activo (Hostname)</div>
+                  <div class="probe-detail" id="probe-pod-detail">Réplica que respondió</div>
                 </div>
-                <span class="probe-badge" id="probe-readiness-badge">PENDIENTE</span>
+                <span class="probe-badge" id="probe-pod-badge">PENDIENTE</span>
               </div>
 
               <div class="probe-item">
                 <div>
-                  <div class="probe-name">Liveness &amp; Runtime</div>
-                  <div class="probe-detail" id="probe-liveness-detail">Tiempo de sesión activa</div>
+                  <div class="probe-name">Memoria RSS &amp; Plataforma</div>
+                  <div class="probe-detail" id="probe-memory-detail">Consumo real del proceso</div>
                 </div>
-                <span class="probe-badge" id="probe-liveness-badge">PENDIENTE</span>
+                <span class="probe-badge" id="probe-memory-badge">-- MB</span>
               </div>
 
               <div class="probe-item">
                 <div>
-                  <div class="probe-name">Contexto Stateless</div>
-                  <div class="probe-detail" id="probe-stateless-detail">Sin estado local persistente</div>
+                  <div class="probe-name">Uptime del Contenedor</div>
+                  <div class="probe-detail" id="probe-uptime-detail">Tiempo de actividad continuo</div>
                 </div>
-                <span class="probe-badge" id="probe-stateless-badge">PENDIENTE</span>
+                <span class="probe-badge" id="probe-uptime-badge">-- s</span>
               </div>
 
               <div class="probe-item">
                 <div>
-                  <div class="probe-name">Latencia de Respuesta</div>
-                  <div class="probe-detail" id="probe-latency-detail">Medición en milisegundos</div>
+                  <div class="probe-name">Versión &amp; Latencia API</div>
+                  <div class="probe-detail" id="probe-latency-detail">GET /api/v1/runtime-info</div>
                 </div>
-                <span class="probe-badge" id="probe-latency-badge">-- ms</span>
+                <span class="probe-badge" id="probe-latency-badge">v2.0.0</span>
               </div>
             </div>
 
             <!-- JSON Telemetry Output -->
             <div class="health-output-block">
               <div class="output-bar">
-                <span>telemetry://container-health-check</span>
+                <span>GET /api/v1/runtime-info</span>
                 <span id="check-counter">Checks ejecutados: 0</span>
               </div>
               <pre id="health-json" class="health-json">{
-  "application": "demo-openshift-web",
-  "version": "v1.0",
+  "application": "openshift-stateless-demo",
+  "version": "2.0.0",
   "status": "READY_TO_VERIFY",
-  "architecture": "stateless",
-  "platform": "Red Hat OpenShift Container Platform"
+  "stateless": true,
+  "endpoint": "/api/v1/runtime-info"
 }</pre>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluador de Madurez Cloud-Native Section -->
+    <section id="evaluador-madurez" class="section section--light">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Diagnóstico Interactivo Empresarial</p>
+          <h2>Evaluador de Madurez Cloud-Native</h2>
+          <p>
+            Marca el estado actual de tus operaciones tecnológicas y envía la evaluación al backend
+            (<code>POST /api/v1/readiness-score</code>) para obtener un puntaje de 0 a 100 y recomendaciones
+            concretas de adopción en Red Hat OpenShift.
+          </p>
+        </div>
+
+        <div class="assessment-layout">
+          <!-- Interactive Form Card -->
+          <div class="assessment-card">
+            <h3>Criterios de Evaluación</h3>
+            <p class="assessment-subtitle">
+              Selecciona las capacidades actuales de tu organización e indica el tiempo de aprovisionamiento.
+            </p>
+
+            <form id="readiness-form" class="assessment-form" novalidate>
+              <label class="criteria-toggle" for="usesContainers">
+                <input type="checkbox" id="usesContainers" name="usesContainers" checked />
+                <span class="criteria-text">
+                  <strong>Uso de Contenedores</strong>
+                  <span>Las aplicaciones ya se empaquetan y ejecutan en contenedores OCI/Docker.</span>
+                </span>
+              </label>
+
+              <label class="criteria-toggle" for="automatedDeploy">
+                <input type="checkbox" id="automatedDeploy" name="automatedDeploy" />
+                <span class="criteria-text">
+                  <strong>Despliegues Automatizados (CI/CD o GitOps)</strong>
+                  <span>Existen pipelines automatizados desde el código fuente hasta producción.</span>
+                </span>
+              </label>
+
+              <label class="criteria-toggle" for="hasMonitoring">
+                <input type="checkbox" id="hasMonitoring" name="hasMonitoring" checked />
+                <span class="criteria-text">
+                  <strong>Monitoreo y Observabilidad</strong>
+                  <span>Se recopilan métricas, alertas y sondas de salud de forma centralizada.</span>
+                </span>
+              </label>
+
+              <label class="criteria-toggle" for="needsOfflineDemo">
+                <input type="checkbox" id="needsOfflineDemo" name="needsOfflineDemo" />
+                <span class="criteria-text">
+                  <strong>Entorno Desconectado / Air-Gapped</strong>
+                  <span>Se requiere soporte para demos o despliegues sin acceso directo a Internet.</span>
+                </span>
+              </label>
+
+              <div class="criteria-number-group">
+                <label for="provisioningDays">Días promedio para aprovisionar un nuevo entorno</label>
+                <div class="criteria-number-row">
+                  <input
+                    type="number"
+                    id="provisioningDays"
+                    name="provisioningDays"
+                    min="0"
+                    step="1"
+                    value="5"
+                    required
+                  />
+                  <span class="criteria-hint">0–1 día: óptimo · 2–7 días: ágil · &gt;30 días: cuello de botella</span>
+                </div>
+              </div>
+
+              <div id="assessment-error" class="assessment-error" role="alert" hidden></div>
+
+              <button type="submit" id="evaluate-btn" class="btn btn-primary">
+                <span>Calcular Madurez Cloud-Native</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Live Result Card -->
+          <div class="assessment-card assessment-card--result" aria-live="polite">
+            <h3>Resultado de Madurez</h3>
+            <p class="assessment-subtitle" id="assessment-status-text">
+              Completa los criterios y presiona «Calcular Madurez Cloud-Native» para consultar la API.
+            </p>
+
+            <div class="score-summary">
+              <div class="score-figure">
+                <span class="score-number" id="score-value">--</span>
+                <span class="score-den">/ 100</span>
+              </div>
+              <span class="level-badge" id="score-level" data-level="">Pendiente</span>
+            </div>
+
+            <div class="score-progress" aria-hidden="true">
+              <div class="score-progress-fill" id="score-progress-fill"></div>
+            </div>
+
+            <div id="score-breakdown" class="breakdown-list">
+              <div class="breakdown-row">
+                <strong>Esperando evaluación</strong>
+                <span class="breakdown-points">POST /api/v1/readiness-score</span>
+              </div>
+            </div>
+
+            <h4 class="recommendations-title">Recomendaciones para Red Hat OpenShift</h4>
+            <ul id="score-recommendations" class="recommendations-list">
+              <li>Envía tu perfil para recibir un plan accionable basado en arquitectura OpenShift.</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -492,7 +606,7 @@
       <div class="footer-left">
         <span class="footer-title">Red Hat OpenShift Container Platform — Demo Empresarial</span>
         <span class="footer-note">
-          Aplicación web autocontenida sin dependencias externas · Versión <strong>v1.0</strong>
+          Aplicación web Stateless con backend SOLID en Node.js/Express · Versión <strong id="footer-version">v2.0.0</strong>
         </span>
       </div>
       <div class="footer-links">
@@ -500,18 +614,27 @@
         <a href="#pilares">Pilares OpenShift</a>
         <a href="#arquitectura">Stateless</a>
         <a href="#estado-contenedor">Estado del Contenedor</a>
+        <a href="#evaluador-madurez">Evaluador Cloud-Native</a>
       </div>
     </div>
   </footer>
 
-  <!-- Self-contained Vanilla JS for Container Health Check -->
+  <!-- Self-contained Vanilla JS connected to Express /api/v1 endpoints -->
   <script>
     (function () {
-      const APP_VERSION = 'v1.0';
-      const sessionStart = Date.now();
       let checkCount = 0;
 
+      // Container runtime DOM elements
+      const headerVersionEl = document.getElementById('header-version');
+      const footerVersionEl = document.getElementById('footer-version');
+      const versionNumberEl = document.getElementById('version-display-number');
+      const versionImageTagEl = document.getElementById('version-image-tag');
+      const envChipEl = document.getElementById('runtime-env');
       const hostEl = document.getElementById('runtime-host');
+      const memoryEl = document.getElementById('runtime-memory');
+      const uptimeEl = document.getElementById('runtime-uptime');
+      const archEl = document.getElementById('runtime-arch');
+
       const checkBtn = document.getElementById('check-status-btn');
       const bannerEl = document.getElementById('health-banner');
       const dotEl = document.getElementById('health-dot');
@@ -522,29 +645,39 @@
       const jsonEl = document.getElementById('health-json');
 
       const probes = {
-        readinessBadge: document.getElementById('probe-readiness-badge'),
-        readinessDetail: document.getElementById('probe-readiness-detail'),
-        livenessBadge: document.getElementById('probe-liveness-badge'),
-        livenessDetail: document.getElementById('probe-liveness-detail'),
-        statelessBadge: document.getElementById('probe-stateless-badge'),
-        statelessDetail: document.getElementById('probe-stateless-detail'),
+        podBadge: document.getElementById('probe-pod-badge'),
+        podDetail: document.getElementById('probe-pod-detail'),
+        memoryBadge: document.getElementById('probe-memory-badge'),
+        memoryDetail: document.getElementById('probe-memory-detail'),
+        uptimeBadge: document.getElementById('probe-uptime-badge'),
+        uptimeDetail: document.getElementById('probe-uptime-detail'),
         latencyBadge: document.getElementById('probe-latency-badge'),
         latencyDetail: document.getElementById('probe-latency-detail')
       };
 
-      const detectedHost = window.location.host || 'local-container';
-      if (hostEl) {
-        hostEl.textContent = detectedHost;
-      }
+      // Readiness evaluator DOM elements
+      const readinessForm = document.getElementById('readiness-form');
+      const evaluateBtn = document.getElementById('evaluate-btn');
+      const errorBoxEl = document.getElementById('assessment-error');
+      const statusTextEl = document.getElementById('assessment-status-text');
+      const scoreValueEl = document.getElementById('score-value');
+      const scoreLevelEl = document.getElementById('score-level');
+      const progressFillEl = document.getElementById('score-progress-fill');
+      const breakdownEl = document.getElementById('score-breakdown');
+      const recommendationsEl = document.getElementById('score-recommendations');
 
-      function formatUptime(ms) {
-        const totalSeconds = Math.max(1, Math.floor(ms / 1000));
-        const mins = Math.floor(totalSeconds / 60);
-        const secs = totalSeconds % 60;
-        if (mins > 0) {
-          return mins + 'm ' + secs + 's';
+      function formatSeconds(totalSeconds) {
+        const secs = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const hours = Math.floor(secs / 3600);
+        const mins = Math.floor((secs % 3600) / 60);
+        const remSecs = secs % 60;
+        if (hours > 0) {
+          return hours + 'h ' + mins + 'm ' + remSecs + 's';
         }
-        return secs + 's';
+        if (mins > 0) {
+          return mins + 'm ' + remSecs + 's';
+        }
+        return remSecs + 's';
       }
 
       function setBadge(el, text, variant) {
@@ -552,11 +685,11 @@
         el.className = 'probe-badge' + (variant ? ' probe-badge--' + variant : '');
       }
 
-      function setButtonLoading(isLoading) {
+      function setCheckButtonLoading(isLoading) {
         checkBtn.disabled = isLoading;
         if (isLoading) {
           checkBtn.innerHTML =
-            '<span class="spinner" aria-hidden="true"></span><span>Verificando sondas...</span>';
+            '<span class="spinner" aria-hidden="true"></span><span>Consultando Pod...</span>';
         } else {
           checkBtn.innerHTML =
             '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -566,103 +699,193 @@
         }
       }
 
-      async function runContainerHealthCheck() {
-        setButtonLoading(true);
+      async function runContainerRuntimeCheck() {
+        setCheckButtonLoading(true);
         bannerEl.setAttribute('data-state', 'checking');
-        labelEl.textContent = 'Ejecutando verificación del contenedor...';
-        subEl.textContent = 'Validando respuesta HTTP, runtime y estado stateless.';
+        labelEl.textContent = 'Consultando /api/v1/runtime-info...';
+        subEl.textContent = 'Obteniendo hostname del Pod, memoria RSS, uptime y versión activa.';
 
-        setBadge(probes.readinessBadge, 'PROBANDO', 'checking');
-        setBadge(probes.livenessBadge, 'PROBANDO', 'checking');
-        setBadge(probes.statelessBadge, 'PROBANDO', 'checking');
+        setBadge(probes.podBadge, 'PROBANDO', 'checking');
+        setBadge(probes.memoryBadge, '...', 'checking');
+        setBadge(probes.uptimeBadge, '...', 'checking');
         setBadge(probes.latencyBadge, '...', 'checking');
 
         const start = performance.now();
-        let httpStatus = 200;
-        let probeMode = 'http-live';
-        let isHealthy = true;
 
         try {
-          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-            const response = await fetch(window.location.href, {
-              method: 'HEAD',
-              cache: 'no-store'
-            });
-            httpStatus = response.status;
-            isHealthy = response.ok;
-          } else {
-            probeMode = 'local-preview';
-            await new Promise(function (resolve) {
-              setTimeout(resolve, 260);
-            });
-          }
-        } catch (err) {
-          probeMode = 'runtime-fallback';
-          httpStatus = 200;
-          isHealthy = true;
-        }
-
-        // Brief visual pause so the transition feels crisp and intentional
-        const elapsedRaw = performance.now() - start;
-        if (elapsedRaw < 240) {
-          await new Promise(function (resolve) {
-            setTimeout(resolve, 240 - elapsedRaw);
+          const response = await fetch('/api/v1/runtime-info', {
+            method: 'GET',
+            cache: 'no-store',
+            headers: { Accept: 'application/json' }
           });
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status + ' al consultar /api/v1/runtime-info');
+          }
+
+          const data = await response.json();
+          const latencyMs = Math.max(1, Math.round(performance.now() - start));
+          const now = new Date();
+          const versionTag = 'v' + (data.version || '2.0.0');
+          const uptimeFormatted = formatSeconds(data.uptimeSeconds);
+          checkCount += 1;
+
+          // Update version showcase card
+          if (headerVersionEl) headerVersionEl.textContent = versionTag;
+          if (footerVersionEl) footerVersionEl.textContent = versionTag;
+          if (versionNumberEl) {
+            versionNumberEl.innerHTML = 'v<span>' + (data.version || '2.0.0') + '</span>';
+          }
+          if (versionImageTagEl) {
+            versionImageTagEl.textContent =
+              (data.application || 'openshift-stateless-demo') + ':' + (data.version || '2.0.0');
+          }
+          if (envChipEl) {
+            envChipEl.textContent = String(data.environment || 'production').toUpperCase();
+          }
+          if (hostEl) hostEl.textContent = data.hostname || data.pod || 'desconocido';
+          if (memoryEl) memoryEl.textContent = data.memoryRssMb + ' MB';
+          if (uptimeEl) uptimeEl.textContent = uptimeFormatted;
+          if (archEl) archEl.textContent = data.stateless ? 'Stateless' : 'Stateful';
+
+          // Update status banner
+          bannerEl.setAttribute('data-state', 'healthy');
+          dotEl.classList.add('status-dot--pulse');
+          labelEl.textContent = 'Pod Activo: ' + (data.hostname || data.pod) + ' (' + versionTag + ')';
+          subEl.textContent =
+            'Estado ' +
+            data.status +
+            ' · Memoria ' +
+            data.memoryRssMb +
+            ' MB · Uptime ' +
+            uptimeFormatted +
+            ' · Plataforma ' +
+            data.platform;
+          timestampEl.textContent = 'Último check: ' + now.toLocaleTimeString('es-ES');
+          counterEl.textContent = 'Checks ejecutados: ' + checkCount;
+
+          // Update 4 telemetry cards
+          setBadge(probes.podBadge, data.hostname || data.pod, 'ok');
+          probes.podDetail.textContent = 'Stateless: ' + (data.stateless ? 'Sí' : 'No') + ' · Réplica OpenShift';
+
+          setBadge(probes.memoryBadge, data.memoryRssMb + ' MB', 'ok');
+          probes.memoryDetail.textContent = 'Plataforma OS: ' + data.platform;
+
+          setBadge(probes.uptimeBadge, uptimeFormatted, 'ok');
+          probes.uptimeDetail.textContent = 'Uptime proceso: ' + data.uptimeSeconds + ' s';
+
+          setBadge(probes.latencyBadge, versionTag + ' · ' + latencyMs + ' ms', 'ok');
+          probes.latencyDetail.textContent = 'HTTP 200 OK desde /api/v1/runtime-info';
+
+          jsonEl.textContent = JSON.stringify(
+            Object.assign({}, data, { clientLatencyMs: latencyMs, checksExecuted: checkCount }),
+            null,
+            2
+          );
+        } catch (err) {
+          bannerEl.setAttribute('data-state', 'degraded');
+          labelEl.textContent = 'No se pudo conectar con /api/v1/runtime-info';
+          subEl.textContent = err.message || 'Verifica que el servidor Express esté en ejecución.';
+          setBadge(probes.podBadge, 'ERROR', '');
+          setBadge(probes.memoryBadge, '--', '');
+          setBadge(probes.uptimeBadge, '--', '');
+          setBadge(probes.latencyBadge, 'ERROR', '');
+          jsonEl.textContent = JSON.stringify(
+            { status: 'ERROR', message: err.message, endpoint: '/api/v1/runtime-info' },
+            null,
+            2
+          );
+        } finally {
+          setCheckButtonLoading(false);
         }
-
-        const latencyMs = Math.max(1, Math.round(performance.now() - start));
-        const now = new Date();
-        const uptimeStr = formatUptime(Date.now() - sessionStart);
-        checkCount += 1;
-
-        bannerEl.setAttribute('data-state', isHealthy ? 'healthy' : 'degraded');
-        dotEl.classList.add('status-dot--pulse');
-        labelEl.textContent = isHealthy
-          ? 'Contenedor Saludable — Operativo (' + httpStatus + ' OK)'
-          : 'Contenedor Degradado (HTTP ' + httpStatus + ')';
-        subEl.textContent =
-          'Versión ' +
-          APP_VERSION +
-          ' respondiendo correctamente en modo ' +
-          (probeMode === 'http-live' ? 'HTTP en vivo' : 'vista previa local') +
-          '.';
-        timestampEl.textContent = 'Último check: ' + now.toLocaleTimeString('es-ES');
-        counterEl.textContent = 'Checks ejecutados: ' + checkCount;
-
-        setBadge(probes.readinessBadge, isHealthy ? httpStatus + ' OK' : 'ERROR', isHealthy ? 'ok' : '');
-        probes.readinessDetail.textContent =
-          probeMode === 'http-live' ? 'HEAD ' + window.location.pathname : 'Verificación local completada';
-
-        setBadge(probes.livenessBadge, 'ACTIVO', 'ok');
-        probes.livenessDetail.textContent = 'Uptime de sesión: ' + uptimeStr;
-
-        setBadge(probes.statelessBadge, 'VERIFICADO', 'ok');
-        probes.statelessDetail.textContent = '0 sesiones locales · Réplica intercambiable';
-
-        setBadge(probes.latencyBadge, latencyMs + ' ms', 'ok');
-        probes.latencyDetail.textContent = 'Respuesta óptima (< 500 ms)';
-
-        const payload = {
-          status: isHealthy ? 'UP' : 'DEGRADED',
-          httpStatus: httpStatus,
-          application: 'demo-openshift-web',
-          version: APP_VERSION,
-          platform: 'Red Hat OpenShift Container Platform',
-          architecture: 'stateless',
-          securityContext: 'non-root / SELinux enforced',
-          host: detectedHost,
-          probeMode: probeMode,
-          latencyMs: latencyMs,
-          uptime: uptimeStr,
-          checksExecuted: checkCount,
-          timestamp: now.toISOString()
-        };
-
-        jsonEl.textContent = JSON.stringify(payload, null, 2);
-        setButtonLoading(false);
       }
 
-      checkBtn.addEventListener('click', runContainerHealthCheck);
+      async function handleReadinessSubmit(event) {
+        event.preventDefault();
+        errorBoxEl.hidden = true;
+        errorBoxEl.textContent = '';
+
+        const provisioningRaw = document.getElementById('provisioningDays').value;
+        const provisioningDays = provisioningRaw === '' ? NaN : Number(provisioningRaw);
+
+        const payload = {
+          usesContainers: document.getElementById('usesContainers').checked,
+          automatedDeploy: document.getElementById('automatedDeploy').checked,
+          provisioningDays: provisioningDays,
+          needsOfflineDemo: document.getElementById('needsOfflineDemo').checked,
+          hasMonitoring: document.getElementById('hasMonitoring').checked
+        };
+
+        evaluateBtn.disabled = true;
+        evaluateBtn.innerHTML =
+          '<span class="spinner" aria-hidden="true"></span><span>Evaluando criterios...</span>';
+
+        try {
+          const response = await fetch('/api/v1/readiness-score', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            const detailText = Array.isArray(data.details) && data.details.length > 0
+              ? ' ' + data.details.join(' ')
+              : '';
+            throw new Error((data.message || 'Error de validación en los criterios.') + detailText);
+          }
+
+          scoreValueEl.textContent = String(data.score);
+          scoreLevelEl.textContent = data.level;
+          scoreLevelEl.setAttribute('data-level', data.level);
+          progressFillEl.style.width = data.score + '%';
+          statusTextEl.textContent =
+            'Evaluación completada (' +
+            data.rawScore +
+            '/' +
+            data.maxScore +
+            ' pts) · Nivel ' +
+            data.level +
+            '.';
+
+          breakdownEl.innerHTML = '';
+          (data.breakdown || []).forEach(function (item) {
+            const row = document.createElement('div');
+            row.className = 'breakdown-row';
+
+            const nameEl = document.createElement('strong');
+            nameEl.textContent = item.rule;
+
+            const ptsEl = document.createElement('span');
+            ptsEl.className = 'breakdown-points';
+            ptsEl.textContent = item.points + ' / ' + item.maxPoints + ' pts';
+
+            row.appendChild(nameEl);
+            row.appendChild(ptsEl);
+            breakdownEl.appendChild(row);
+          });
+
+          recommendationsEl.innerHTML = '';
+          (data.recommendations || []).forEach(function (rec) {
+            const li = document.createElement('li');
+            li.textContent = rec;
+            recommendationsEl.appendChild(li);
+          });
+        } catch (err) {
+          errorBoxEl.textContent = err.message || 'No se pudo calcular la madurez Cloud-Native.';
+          errorBoxEl.hidden = false;
+        } finally {
+          evaluateBtn.disabled = false;
+          evaluateBtn.innerHTML = '<span>Calcular Madurez Cloud-Native</span>';
+        }
+      }
+
+      checkBtn.addEventListener('click', runContainerRuntimeCheck);
+      readinessForm.addEventListener('submit', handleReadinessSubmit);
     })();
   </script>
 </body>
