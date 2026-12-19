@@ -1,0 +1,21 @@
+# Dependencias y entornos virtuales
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Variables de entorno y secretos locales
+.env
+.env.local
+
+# Reportes de pruebas y cobertura
+coverage/
+.pytest_cache/
+htmlcov/
+
+# Archivos temporales de sistema operativo e IDE
+.DS_Store
+*.log
+.vscode/
+.idea/
